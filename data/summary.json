@@ -1,0 +1,50 @@
+{
+ "A": {
+  "polygons": 18,
+  "forms": 18,
+  "pct_reported": 17,
+  "mean_negro_percent": 0.0,
+  "max_negro_percent": 0.0,
+  "zero_count": 17,
+  "funds": {
+   "Ample": 18
+  }
+ },
+ "B": {
+  "polygons": 30,
+  "forms": 29,
+  "pct_reported": 27,
+  "mean_negro_percent": 0.1,
+  "max_negro_percent": 2.0,
+  "zero_count": 25,
+  "funds": {
+   "Ample": 28,
+   "Limited": 1
+  }
+ },
+ "C": {
+  "polygons": 28,
+  "forms": 27,
+  "pct_reported": 26,
+  "mean_negro_percent": 1.2,
+  "max_negro_percent": 5.0,
+  "zero_count": 18,
+  "funds": {
+   "Limited": 25,
+   "Ample": 1,
+   "None": 1
+  }
+ },
+ "D": {
+  "polygons": 14,
+  "forms": 14,
+  "pct_reported": 14,
+  "mean_negro_percent": 32.0,
+  "max_negro_percent": 90.0,
+  "zero_count": 2,
+  "funds": {
+   "None": 13,
+   "Limited": 1
+  }
+ }
+}

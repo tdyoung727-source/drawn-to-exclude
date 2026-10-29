@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawn to Exclude — Westchester County, from the manor ledger to the mortgage map</title>
+<meta name="description" content="In 1937 the federal government drew 92 lines across Lower Westchester County and graded the people inside them. Every polygon, every appraiser's form, and every number on this page comes from the surviving record.">
+<meta property="og:title" content="Drawn to Exclude — Westchester County">
+<meta property="og:description" content="Ninety-two neighborhoods. Four grades. One question on the form: what percentage of the residents are Negro. Scroll the 1937 map.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B%5D=erode@400,500,600&f%5B%5D=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="assets/plate-3000.jpg">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+
+<!-- ══ BEAT 1 — macro pull-back ══ -->
+<section id="hero" class="sec" aria-label="The 1937 Residential Security Map of Lower Westchester County">
+  <div class="hero__stage">
+    <img class="hero__plate" id="heroPlate"
+         src="assets/plate-3000.jpg"
+         alt="The 1937 Residential Security Map of Lower Westchester County, showing neighbourhoods coloured green, blue, yellow and red.">
+    <div class="hero__vig"></div>
+  </div>
+  <p class="hero__imprint u-mono" id="heroImprint">
+    Prepared by / Division of Research &amp; Statistics / with the co-operation of the Appraisal Department /
+    Home Owners' Loan Corporation &nbsp;Sept. 1, 1937
+  </p>
+  <div class="hero__type">
+    <p class="hero__kicker u-mono">Westchester County, New York &nbsp;·&nbsp; 1685&ndash;2026</p>
+    <h1 class="hero__title">Drawn to<br><em>exclude</em></h1>
+    <p class="hero__sub">You are looking at a bank&rsquo;s map of your county. Ninety&#8209;two neighbourhoods, four grades, and one question printed on every form.</p>
+  </div>
+  <div class="hero__cue" aria-hidden="true">
+    <span class="u-mono">Scroll</span>
+    <span class="hero__cuebar"><i id="cueFill"></i></span>
+  </div>
+</section>
+
+<!-- ══ BEAT 2 — thesis ══ -->
+<section id="thesis" class="sec sec--ink">
+  <div class="wrap">
+    <p class="u-mono">The argument, once</p>
+    <p class="thesis__p" id="thesisP">Westchester did not drift into segregation. It was <b>surveyed, graded, and filed</b> &mdash; by a federal agency, on paper, with a date on it.</p>
+  </div>
+</section>
+
+<!-- ══ BEAT 3 — the ledger ══ -->
+<section id="ledger" class="sec sec--paper">
+  <div class="wrap">
+    <div class="chap">
+      <span class="chap__n">Chapter I</span>
+      <h2 class="chap__t">The ledger, 1685&ndash;1827</h2>
+    </div>
+    <p class="lead">Before there was a mortgage map there was an inventory. In colonial Westchester, people were entered in the same books as the livestock and the mill stones &mdash; and the county held one of the largest enslaved populations in New York.</p>
+    <div class="ledger__grid" id="ledgerGrid">
+      <div class="lcard">
+        <div class="lcard__n" data-count="5.91" data-dec="2" data-suffix="%">0%</div>
+        <p class="lcard__l">of Westchester&rsquo;s population was enslaved in 1790</p>
+        <p class="lcard__d">The first federal census. Westchester&rsquo;s share was above the New York State average.</p>
+        <cite><a href="https://www.nypl.org/blog/2016/04/12/slavery-early-nyc" target="_blank" rel="noopener">New York Public Library</a></cite>
+      </div>
+      <div class="lcard">
+        <div class="lcard__n" data-count="14.22" data-dec="2" data-suffix="%">0%</div>
+        <p class="lcard__l">of Westchester families owned at least one enslaved person</p>
+        <p class="lcard__d">Not a marginal practice. Roughly one household in seven, county&#8209;wide.</p>
+        <cite><a href="https://www.nypl.org/blog/2016/04/12/slavery-early-nyc" target="_blank" rel="noopener">New York Public Library</a></cite>
+      </div>
+      <div class="lcard">
+        <div class="lcard__n" data-count="15" data-dec="0" data-suffix="%">0%</div>
+        <p class="lcard__l">of Yonkers was enslaved &mdash; the centre of the old Philipsburg Manor</p>
+        <p class="lcard__d">The same city that, 147 years later, would be graded &ldquo;Hazardous&rdquo; in seven separate places.</p>
+        <cite><a href="https://www.nypl.org/blog/2016/04/12/slavery-early-nyc" target="_blank" rel="noopener">New York Public Library</a></cite>
+      </div>
+      <div class="lcard">
+        <div class="lcard__n" data-count="23" data-dec="0" data-suffix="">0</div>
+        <p class="lcard__l">enslaved men, women and children at Philipsburg Manor</p>
+        <p class="lcard__d">Catalogued by name, and children by age, in the 1750 probate inventory of Frederick Philipse&rsquo;s properties.</p>
+        <cite><a href="https://en.wikipedia.org/wiki/Philipsburg_Manor_House" target="_blank" rel="noopener">Philipsburg Manor record</a></cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEAT 4 — the rail ══ -->
+<section id="rail" class="sec sec--ink">
+  <div class="wrap">
+    <p class="u-mono">How freedom was scheduled</p>
+    <div class="rail" id="rail">
+      <div class="rail__row">
+        <div class="rail__y">29 Mar 1799</div>
+        <p class="rail__b">The Act for the Gradual Abolition of Slavery frees no living person. A child born to an enslaved mother after 4 July 1799 is &ldquo;deemed and adjudged to be born free&rdquo; &mdash; then owed to the mother&rsquo;s owner until <strong>28 if male, 25 if female</strong>. <a href="https://founders.archives.gov/documents/Jay/01-07-02-0011" target="_blank" rel="noopener">Statute text</a>.</p>
+      </div>
+      <div class="rail__row">
+        <div class="rail__y">31 Mar 1817</div>
+        <p class="rail__b">The legislature finally ends two centuries of slavery in New York &mdash; and sets the date <strong>ten years out</strong>. <a href="https://history.nycourts.gov/when-did-slavery-end-in-new-york/" target="_blank" rel="noopener">Historical Society of the New York Courts</a>.</p>
+      </div>
+      <div class="rail__row">
+        <div class="rail__y">4 Jul 1827</div>
+        <p class="rail__b">Emancipation Day. Everyone born before 4 July 1799 is free at last. Children born after it are still serving out their indentures. <a href="https://digitalcollections.archives.nysed.gov/index.php/Detail/objects/10815" target="_blank" rel="noopener">New York State Archives</a>.</p>
+      </div>
+      <div class="rail__row">
+        <div class="rail__y">1 Sep 1937</div>
+        <p class="rail__b">One hundred and ten years later, the Home Owners&rsquo; Loan Corporation finishes a map of Lower Westchester County and prints the date on it. <a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">Mapping Inequality</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEAT 5 — the state morph ══ -->
+<section id="morph" class="sec sec--paper" aria-label="Ninety-two graded areas, recoloured by the share of Black residents each appraiser recorded">
+  <div class="morph__stage">
+    <svg id="morphSvg" viewBox="0 0 1000 1000" role="img" aria-label="Map of 92 HOLC-graded areas in Lower Westchester County"></svg>
+  </div>
+  <div class="morph__hud">
+    <p class="u-mono" id="morphKicker">Chapter II &nbsp;·&nbsp; 92 areas, as filed</p>
+    <p class="morph__label" id="morphLabel">The grades the government gave</p>
+    <ul class="morph__legend" id="morphLegend">
+      <li><i style="background:#76A865"></i> A &mdash; &ldquo;Best&rdquo;</li>
+      <li><i style="background:#7CB5BD"></i> B &mdash; &ldquo;Still Desirable&rdquo;</li>
+      <li><i style="background:#E8D400"></i> C &mdash; &ldquo;Definitely Declining&rdquo;</li>
+      <li><i style="background:#D9838D"></i> D &mdash; &ldquo;Hazardous&rdquo;</li>
+    </ul>
+    <div class="morph__ramp" id="morphRamp">
+      <div class="rampbar"></div>
+      <div class="rampscale u-mono"><span>0%</span><span>45%</span><span>90%</span></div>
+      <p class="rampcap">&ldquo;Negro &mdash; percent&rdquo;, as entered on each area&rsquo;s form. Grey: no form survives.</p>
+    </div>
+  </div>
+  <div class="morph__pair" id="morphPair">
+    <div class="mp">
+      <div class="mp__k">Grade A &mdash; 18 areas</div>
+      <div class="mp__v">0% Black</div>
+      <div class="mp__k" style="margin-top:.35rem">Mortgage funds: Ample, 18 of 18</div>
+    </div>
+    <div class="mp mp--d">
+      <div class="mp__k">Grade D &mdash; 14 areas</div>
+      <div class="mp__v">up to 90% Black</div>
+      <div class="mp__k" style="margin-top:.35rem">Mortgage funds: None, 13 of 14</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap" style="padding-bottom:clamp(4rem,10vh,7rem)">
+    <p class="lead u-measure">Every A&#8209;graded area that reported the field recorded <strong>0% Black residents</strong>. Across the fourteen D&#8209;graded areas the mean was <strong>32%</strong>, reaching 90% in New Rochelle. Home&#8209;purchase mortgage funds were &ldquo;Ample&rdquo; in all eighteen A areas and &ldquo;None&rdquo; in thirteen of fourteen D areas. Recomputed here directly from the 88 surviving area&#8209;description forms and 92 polygons published by <a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">Mapping Inequality</a>.</p>
+  </div>
+</section>
+
+<!-- ══ BEAT 6 — the form ══ -->
+<section id="form" class="sec sec--ink">
+  <div class="wrap">
+    <div class="chap">
+      <span class="chap__n">Chapter III</span>
+      <h2 class="chap__t" style="color:var(--paper)">The form</h2>
+    </div>
+    <p class="lead">One appraiser, one afternoon, one sheet of paper. This is area D&#8209;9, Mount Vernon, exactly as it was filed on 1 September 1937.</p>
+    <div class="form__sheet">
+      <div class="form__head">
+        <h3>Area Description &mdash; D&#8209;9</h3>
+        <span class="u-mono">Mount Vernon, N.Y. · Security grade: Fourth</span>
+      </div>
+      <dl class="form__rows" id="formRows">
+        <div class="frow"><dt>Description of terrain</dt><dd>Low land adjoining and adversely influenced by Bronx County on the south. This is an old section of closely built two and three family homes now given over to Negros and low class foreigners. A slum clearance project was considered but abandoned.</dd></div>
+        <div class="frow"><dt>Occupation or type</dt><dd>Laborers</dd></div>
+        <div class="frow"><dt>Est. annual family income</dt><dd>950</dd></div>
+        <div class="frow"><dt>Negro &mdash; percent</dt><dd>60</dd></div>
+        <div class="frow"><dt>Infiltration of</dt><dd>Same</dd></div>
+        <div class="frow frow--hot"><dt>Detrimental influences</dt><dd>Character of neighborhood and occupants.</dd></div>
+        <div class="frow frow--hot"><dt>Mortgage funds, home purchase</dt><dd>None</dd></div>
+      </dl>
+    </div>
+    <div class="form__isolate">
+      <p class="form__q">The detrimental influence the appraiser recorded was <span>the people who lived there</span>. The mortgage funds available to them were <span>none</span>.</p>
+      <p class="form__note">Transcribed verbatim from form 19370601, area D&#8209;9, in the Home Owners&rsquo; Loan Corporation City Survey Files (National Archives), as digitised by <a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">Mapping Inequality</a>. The spelling and grammar are the appraiser&rsquo;s. Thirteen other Westchester areas carry language of the same kind &mdash; you can read all of them in the map below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEAT 7 — what the map authorized ══ -->
+<section id="after" class="sec sec--paper">
+  <div class="wrap">
+    <div class="chap">
+      <span class="chap__n">Chapter IV</span>
+      <h2 class="chap__t">What the map authorised</h2>
+    </div>
+    <p class="lead">The 1937 sheet is not a curiosity. Federal courts spent the following half&#8209;century finding, in Westchester, exactly the pattern it drew.</p>
+    <div class="after__grid" id="afterGrid">
+      <div class="acard">
+        <span class="acard__y">1985&ndash;2007</span>
+        <h3 class="acard__h">Yonkers, quantified</h3>
+        <p class="acard__b">A federal court found that <strong>6,644 of the city&rsquo;s 6,800 subsidised housing units</strong> sat in south&#8209;west Yonkers, and that none of the 27 family projects had been built in a white neighbourhood. The city was fined up to $1&nbsp;million a day for contempt; the case did not close until 2007.</p>
+        <cite><a href="https://law.resource.org/pub/us/case/reporter/F2/858/858.F2d.855.88-6146.88-6140.1504.1505.html" target="_blank" rel="noopener">US v. Yonkers Bd. of Educ., 858 F.2d 855</a></cite>
+      </div>
+      <div class="acard">
+        <span class="acard__y">2009</span>
+        <h3 class="acard__h">$62.5 million</h3>
+        <p class="acard__b">Westchester County settled a False Claims Act case after certifying to the federal government that it was affirmatively furthering fair housing. Seven such certifications, and more than a thousand funding drawdowns, were found to be false. The county agreed to build 750 affordable units.</p>
+        <cite><a href="https://www.antibiaslaw.com/westchester-case" target="_blank" rel="noopener">Anti&#8209;Discrimination Center</a></cite>
+      </div>
+      <div class="acard">
+        <span class="acard__y">Now</span>
+        <h3 class="acard__h">Zoning, still</h3>
+        <p class="acard__b">Westchester&rsquo;s school district lines still track its municipal borders, and its municipal borders still track what the 1937 map graded. Exclusionary zoning is the mechanism that carries a 1937 judgement into a 2026 classroom.</p>
+        <cite><a href="https://tcf.org/content/report/how-zoning-drives-educational-inequality-the-case-of-westchester-county/" target="_blank" rel="noopener">The Century Foundation</a></cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEAT 8 — the ledger, now ══ -->
+<section id="now" class="sec sec--ink">
+  <div class="wrap">
+    <div class="chap">
+      <span class="chap__n">Chapter V</span>
+      <h2 class="chap__t" style="color:var(--paper)">The ledger, now</h2>
+    </div>
+    <p class="lead">Black residents first, white residents second. These are the county&rsquo;s own published numbers.</p>
+    <div class="now__grid" id="nowGrid">
+      <div class="ncard">
+        <div class="ncard__k">Homeownership, 2020&ndash;24</div>
+        <div class="ncard__pair"><span class="ncard__b" data-count="39" data-suffix="%">0%</span><span class="ncard__w" data-count="76" data-suffix="%">0%</span></div>
+        <p class="ncard__l">A 37&#8209;point gap.</p>
+        <cite><a href="https://www.westchesterindex.org/economic-security/homeownership-rate-by-race-ethnicity" target="_blank" rel="noopener">Westchester Index</a></cite>
+      </div>
+      <div class="ncard">
+        <div class="ncard__k">Median household income</div>
+        <div class="ncard__pair"><span class="ncard__b" data-count="64124" data-prefix="$" data-comma="1">$0</span><span class="ncard__w" data-count="115931" data-prefix="$" data-comma="1">$0</span></div>
+        <p class="ncard__l">A gap of $51,807.</p>
+        <cite><a href="https://westchesterlegislators.com/images/pdf/blueprint-for-change.pdf" target="_blank" rel="noopener">Blueprint for Change</a></cite>
+      </div>
+      <div class="ncard">
+        <div class="ncard__k">Share of county businesses owned</div>
+        <div class="ncard__pair"><span class="ncard__b" data-count="3.0" data-dec="1" data-suffix="%">0%</span><span class="ncard__w" data-count="79.1" data-dec="1" data-suffix="%">0%</span></div>
+        <p class="ncard__l">Black residents are roughly 15% of the county.</p>
+        <cite><a href="https://westchesterlegislators.com/images/pdf/blueprint-for-change.pdf" target="_blank" rel="noopener">Blueprint for Change</a></cite>
+      </div>
+      <div class="ncard">
+        <div class="ncard__k">Infant mortality, per 1,000 births</div>
+        <div class="ncard__pair"><span class="ncard__b" data-count="6.1" data-dec="1">0</span><span class="ncard__w" data-count="1.5" data-dec="1">0</span></div>
+        <p class="ncard__l">Four times the rate.</p>
+        <cite><a href="https://www.westchesterindex.org/" target="_blank" rel="noopener">Westchester Index</a></cite>
+      </div>
+      <div class="ncard">
+        <div class="ncard__k">Arrests per 10,000, 2022</div>
+        <div class="ncard__pair"><span class="ncard__b" data-count="27" data-dec="0">0</span><span class="ncard__w" data-count="4" data-dec="0">0</span></div>
+        <p class="ncard__l">Nearly seven times the rate.</p>
+        <cite><a href="https://www.westchesterindex.org/community/arrest-rates-by-race-ethnicity" target="_blank" rel="noopener">Westchester Index</a></cite>
+      </div>
+    </div>
+    <p class="now__punch">In 2000 the homeownership gap was 36 points. Twenty&#8209;four years later it is 37.</p>
+    <p class="u-mono" style="margin-top:1rem">
+      <a href="https://planning.westchestercountyny.gov/images/archive/stories/Census/Census2000/HomeownershipbyRace.pdf" target="_blank" rel="noopener" style="color:var(--holc-c)">Westchester County Planning, Census 2000</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══ BEAT 8b — the cost, stated once ══ -->
+<section id="cost" class="sec sec--paper">
+  <div class="wrap">
+    <p class="u-mono">Peer&#8209;reviewed, 2026</p>
+    <div class="cost__body">
+      <p class="cost__p" style="margin-top:1.4rem">A study published in the <em>Proceedings of the National Academy of Sciences</em> in August 2026 linked how heavily a county relied on slavery in 1860 to the Black&ndash;white mortality gap in that county between 2010 and 2020. For every 10% increase in a county&rsquo;s 1860 enslaved population, the model estimates roughly <strong>22 additional deaths per 100,000</strong> Black Americans relative to white Americans (<a href="https://pubmed.ncbi.nlm.nih.gov/42574623/" target="_blank" rel="noopener">Galvan et&nbsp;al., PNAS</a>).</p>
+
+      <div class="cost__bars" id="costBars">
+        <div class="bar bar--b">
+          <div class="bar__top"><span>Counties with no recorded slavery in 1860 &mdash; Black</span><span class="bar__num">898</span></div>
+          <div class="bar__track"><i class="bar__fill" data-w="87.8"></i></div>
+        </div>
+        <div class="bar bar--w">
+          <div class="bar__top"><span>Counties with no recorded slavery in 1860 &mdash; white</span><span class="bar__num">887</span></div>
+          <div class="bar__track"><i class="bar__fill" data-w="86.7"></i></div>
+        </div>
+        <div class="bar bar--b">
+          <div class="bar__top"><span>Counties 92% enslaved in 1860 &mdash; Black</span><span class="bar__num">1,023</span></div>
+          <div class="bar__track"><i class="bar__fill" data-w="100"></i></div>
+        </div>
+        <div class="bar bar--w">
+          <div class="bar__top"><span>Counties 92% enslaved in 1860 &mdash; white</span><span class="bar__num">809</span></div>
+          <div class="bar__track"><i class="bar__fill" data-w="79.1"></i></div>
+        </div>
+        <p class="u-mono">Estimated deaths per 100,000, 2010&ndash;2020 &nbsp;·&nbsp; <a href="https://jbhe.com/2026/08/counties-that-historically-relied-on-slave-labor-haver-larger-present-day-racial-mortality-gaps/" target="_blank" rel="noopener" style="color:var(--accent)">Journal of Blacks in Higher Education</a></p>
+      </div>
+
+      <p class="cost__p">The authors&rsquo; path models found the association travelled through three things: residential segregation, economic inequality, and racial gaps in poverty and education (<a href="https://pubmed.ncbi.nlm.nih.gov/42574623/" target="_blank" rel="noopener">PNAS</a>). Coverage of the finding described the disparity in the highest&#8209;slavery counties as roughly twenty times that in counties with none (<a href="https://www.science.org/content/article/slavery-linked-mortality-gap-between-black-and-white-americans-today" target="_blank" rel="noopener">Science</a>).</p>
+
+      <p class="cost__own">New York freed its last enslaved people in 1827, so Westchester is not in that study&rsquo;s sample. What the study names is the route. Westchester has documented all three legs of it &mdash; about itself, in its own records, in federal court.</p>
+
+      <p class="cost__fine">The study&rsquo;s instrumental&#8209;variable strategy, which uses soil cotton&#8209;suitability as a proxy for reliance on slavery, has been publicly contested on the grounds that soil quality could itself confound later health outcomes (<a href="https://www.thecollegefix.com/bulletin-board/no-slavery-does-not-explain-black-white-health-disparities/" target="_blank" rel="noopener">The College Fix</a>). The authors report the association held across a suite of historical and contemporary controls. This page relies on the study for a mechanism, not for a Westchester number. Separately, a modelling study estimated that a reparations intervention would reduce premature mortality among Black adults by 29% &mdash; an estimate, not an observation (<a href="https://pubmed.ncbi.nlm.nih.gov/39673191/" target="_blank" rel="noopener">Am. J. Epidemiol.</a>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEAT 9 — explorer ══ -->
+<section id="explore" class="sec sec--ink">
+  <div class="wrap ex__head">
+    <div>
+      <p class="u-mono">The record, browsable</p>
+      <h2 class="chap__t" style="color:var(--paper);margin-top:.4rem">Read the map yourself</h2>
+    </div>
+    <p class="lead" style="max-width:30rem;margin:0">Every polygon below is the government&rsquo;s own &mdash; click one to read the appraiser&rsquo;s form. The pins are 43 separately documented sites across 28 Westchester municipalities, each carrying its own citation. Toggle the 1937 sheet to see it laid over the county as it is now.</p>
+  </div>
+  <div class="ex__shell">
+    <div id="map"></div>
+    <div class="ex__panel">
+      <div class="ex__group">
+        <p class="u-mono">Layers</p>
+        <label class="chk"><input type="checkbox" id="tglScan" checked> <span>The 1937 map, georectified</span></label>
+        <label class="chk"><input type="checkbox" id="tglAreas" checked> <span>92 graded areas</span></label>
+      </div>
+      <div class="ex__group">
+        <p class="u-mono">Grade</p>
+        <label class="chk"><input type="checkbox" class="fGrade" value="A" checked><i style="background:#76A865"></i><span>A &mdash; &ldquo;Best&rdquo; (18)</span></label>
+        <label class="chk"><input type="checkbox" class="fGrade" value="B" checked><i style="background:#7CB5BD"></i><span>B &mdash; &ldquo;Still Desirable&rdquo; (30)</span></label>
+        <label class="chk"><input type="checkbox" class="fGrade" value="C" checked><i style="background:#E8D400"></i><span>C &mdash; &ldquo;Definitely Declining&rdquo; (28)</span></label>
+        <label class="chk"><input type="checkbox" class="fGrade" value="D" checked><i style="background:#D9838D"></i><span>D &mdash; &ldquo;Hazardous&rdquo; (14)</span></label>
+      </div>
+      <div class="ex__group" id="siteGroup" hidden>
+        <p class="u-mono">Documented sites, by era</p>
+        <div id="siteFilters"></div>
+      </div>
+      <div class="ex__group">
+        <p class="u-mono">View</p>
+        <div class="ex__btns">
+          <button type="button" id="viewCounty">Whole county</button>
+          <button type="button" id="viewHolc">The 1937 survey</button>
+        </div>
+      </div>
+    </div>
+    <div class="ex__card" id="exCard" role="dialog" aria-live="polite">
+      <button class="ex__close" id="exClose" aria-label="Close">&times;</button>
+      <div id="exBody"></div>
+    </div>
+  </div>
+  <p class="ex__note u-mono">Base map &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors. Georectified 1937 sheet and area data from Mapping Inequality, University of Richmond &mdash; CC&#8209;BY&#8209;NC.</p>
+</section>
+
+<!-- ══ BEAT 10 — sources ══ -->
+<section id="sources" class="sec sec--ink">
+  <div class="wrap">
+    <p class="u-mono">Every source on this page</p>
+    <div class="src__grid">
+      <div class="src">
+        <h3>The 1937 map</h3>
+        <ul>
+          <li><a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">Mapping Inequality: Redlining in New Deal America</a> &mdash; Digital Scholarship Lab, University of Richmond. Polygons, area&#8209;description forms and the georectified sheet for &ldquo;Lower Westchester Co.&rdquo;</li>
+          <li><a href="https://s3.amazonaws.com/holc/tiles/NY/LowerWestchesterCo/1940/holc-scan.jpg" target="_blank" rel="noopener">The full scan</a> &mdash; 14,560 &times; 11,515&nbsp;px. The imprint quoted on this page was read directly off it.</li>
+          <li>Original source: Home Owners&rsquo; Loan Corporation, City Survey Files 1935&ndash;1940, Record Group 195, National Archives.</li>
+        </ul>
+      </div>
+      <div class="src">
+        <h3>Slavery in Westchester</h3>
+        <ul>
+          <li><a href="https://www.nypl.org/blog/2016/04/12/slavery-early-nyc" target="_blank" rel="noopener">The Material Realities of Slavery in Early New York</a> &mdash; New York Public Library. County&#8209;level 1790 census shares.</li>
+          <li><a href="https://en.wikipedia.org/wiki/Philipsburg_Manor_House" target="_blank" rel="noopener">Philipsburg Manor House</a> &mdash; the 1750 probate inventory.</li>
+          <li><a href="https://peoplenotproperty.hudsonvalley.org/" target="_blank" rel="noopener">People Not Property</a> &mdash; Historic Hudson Valley&rsquo;s documentary on Northern colonial enslavement.</li>
+          <li><a href="https://founders.archives.gov/documents/Jay/01-07-02-0011" target="_blank" rel="noopener">Act for the Gradual Abolition of Slavery, 29 March 1799</a> &mdash; full statute text.</li>
+          <li><a href="https://digitalcollections.archives.nysed.gov/index.php/Detail/objects/10815" target="_blank" rel="noopener">Laws of 1799, Chapter 62</a> &mdash; New York State Archives.</li>
+          <li><a href="https://history.nycourts.gov/when-did-slavery-end-in-new-york/" target="_blank" rel="noopener">When Did Slavery End in New York?</a> &mdash; Historical Society of the New York Courts.</li>
+        </ul>
+      </div>
+      <div class="src">
+        <h3>Litigation and policy</h3>
+        <ul>
+          <li><a href="https://law.resource.org/pub/us/case/reporter/F2/858/858.F2d.855.88-6146.88-6140.1504.1505.html" target="_blank" rel="noopener">United States v. Yonkers Board of Education</a>, 858 F.2d 855.</li>
+          <li><a href="https://www.antibiaslaw.com/westchester-case" target="_blank" rel="noopener">US ex rel. Anti&#8209;Discrimination Center v. Westchester County</a> &mdash; the $62.5&nbsp;million settlement.</li>
+          <li><a href="https://www.prrac.org/anti-discrimination-center-v-westchester-county/" target="_blank" rel="noopener">PRRAC case summary</a>.</li>
+          <li><a href="https://tcf.org/content/report/how-zoning-drives-educational-inequality-the-case-of-westchester-county/" target="_blank" rel="noopener">How Zoning Drives Educational Inequality</a> &mdash; The Century Foundation.</li>
+        </ul>
+      </div>
+      <div class="src">
+        <h3>Present&#8209;day disparities</h3>
+        <ul>
+          <li><a href="https://www.westchesterindex.org/economic-security/homeownership-rate-by-race-ethnicity" target="_blank" rel="noopener">Homeownership by race</a> and <a href="https://www.westchesterindex.org/community/arrest-rates-by-race-ethnicity" target="_blank" rel="noopener">arrest rates by race</a> &mdash; the Westchester Index.</li>
+          <li><a href="https://planning.westchestercountyny.gov/images/archive/stories/Census/Census2000/HomeownershipbyRace.pdf" target="_blank" rel="noopener">Homeownership by race, Census 2000</a> &mdash; Westchester County Planning.</li>
+          <li><a href="https://westchesterlegislators.com/images/pdf/blueprint-for-change.pdf" target="_blank" rel="noopener">Blueprint for Change</a> &mdash; Westchester County Board of Legislators.</li>
+        </ul>
+      </div>
+      <div class="src">
+        <h3>The health pathway</h3>
+        <ul>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/42574623/" target="_blank" rel="noopener">Historical slavery predicts contemporary disparities in mortality between Black and White Americans</a> &mdash; Galvan, Payne, Muscatell, Rucker &amp; Sheeran, PNAS 123(33), 2026.</li>
+          <li><a href="https://jbhe.com/2026/08/counties-that-historically-relied-on-slave-labor-haver-larger-present-day-racial-mortality-gaps/" target="_blank" rel="noopener">Journal of Blacks in Higher Education</a> &mdash; the per&#8209;100,000 estimates quoted above.</li>
+          <li><a href="https://www.science.org/content/article/slavery-linked-mortality-gap-between-black-and-white-americans-today" target="_blank" rel="noopener">Science</a> &mdash; news coverage of the study.</li>
+          <li><a href="https://www.thecollegefix.com/bulletin-board/no-slavery-does-not-explain-black-white-health-disparities/" target="_blank" rel="noopener">The College Fix</a> &mdash; the published criticism of the study&rsquo;s instrument.</li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/39673191/" target="_blank" rel="noopener">Reparations for African Enslavement in the U.S. and Black Survival</a> &mdash; the modelled mortality reduction.</li>
+        </ul>
+      </div>
+      <div class="src">
+        <h3>What is not here</h3>
+        <ul>
+          <li>No published count exists of how many Black households were displaced by urban renewal in New Rochelle, White Plains, Peekskill or south&#8209;west Yonkers. The records exist &mdash; National Archives, Record Group 207 &mdash; and nobody has counted them.</li>
+          <li>The 1937 survey covers only Lower Westchester: Yonkers, New Rochelle, Mount Vernon, Eastchester, Pelham and the Town of Mamaroneck. The northern county was never graded, which is not the same as never excluded.</li>
+          <li>Three documented sites are named in the record but could not be placed on the map: the Academy Street Renewal Project in Peekskill, the four&#8209;foot Homefield boundary strip in Yonkers, and Cottage Place Gardens. All three appear in federal court opinions; none is locatable to a mappable address from any published source found.</li>
+          <li>No Westchester municipality, and not the county, has ever passed a reparations resolution.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot">
+      Mapping Inequality&rsquo;s georectified rasters and spatial data are licensed CC&#8209;BY&#8209;NC and are used here with attribution; the original 1937 map and area&#8209;description scans are in the public domain as works of the United States government. Quotations from the appraisers&rsquo; forms are verbatim, including their spelling. All arithmetic on this page was recomputed from the source files rather than quoted from a secondary summary.
+    </p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="js/main.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
