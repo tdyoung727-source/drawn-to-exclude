@@ -310,28 +310,37 @@
   <div class="ex__shell">
     <div id="map"></div>
     <div class="ex__panel">
+      <div class="ex__group ex__key">
+        <p class="u-mono">How to read this map</p>
+        <p class="ex__help"><span class="kshape"></span><span><b>Shaded shapes:</b> 1937 government grades. Click for the appraiser&rsquo;s form.</span></p>
+        <p class="ex__help"><span class="kdot"></span><span><b>Ringed dots:</b> documented sites. Click for history and sources.</span></p>
+      </div>
       <div class="ex__group">
-        <p class="u-mono">Layers</p>
+        <p class="u-mono">Layers (check to show)</p>
         <label class="chk"><input type="checkbox" id="tglScan" checked> <span>The 1937 map, georectified</span></label>
         <label class="chk"><input type="checkbox" id="tglAreas" checked> <span>92 graded areas</span></label>
       </div>
       <div class="ex__group">
-        <p class="u-mono">Grade</p>
+        <p class="u-mono">1937 grade (shaded shapes)</p>
         <label class="chk"><input type="checkbox" class="fGrade" value="A" checked><i style="background:#76A865"></i><span>A &mdash; &ldquo;Best&rdquo; (18)</span></label>
         <label class="chk"><input type="checkbox" class="fGrade" value="B" checked><i style="background:#7CB5BD"></i><span>B &mdash; &ldquo;Still Desirable&rdquo; (30)</span></label>
         <label class="chk"><input type="checkbox" class="fGrade" value="C" checked><i style="background:#E8D400"></i><span>C &mdash; &ldquo;Definitely Declining&rdquo; (28)</span></label>
         <label class="chk"><input type="checkbox" class="fGrade" value="D" checked><i style="background:#D9838D"></i><span>D &mdash; &ldquo;Hazardous&rdquo; (14)</span></label>
       </div>
       <div class="ex__group" id="siteGroup" hidden>
-        <p class="u-mono">Documented sites, by era</p>
+        <p class="u-mono">Documented sites (dots), by era</p>
         <div id="siteFilters"></div>
       </div>
       <div class="ex__group">
-        <p class="u-mono">View</p>
+        <p class="u-mono">Jump to</p>
         <div class="ex__btns">
-          <button type="button" id="viewCounty">Whole county</button>
-          <button type="button" id="viewHolc">The 1937 survey</button>
+          <button type="button" id="viewCounty" title="Zoom out to see all of Westchester and every documented site">Whole county</button>
+          <button type="button" id="viewHolc" title="Zoom in to the southern Westchester area graded in 1937">The 1937 survey</button>
         </div>
+        <dl class="ex__bkey">
+          <div><dt>Whole county</dt><dd>all 43 sites.</dd></div>
+          <div><dt>The 1937 survey</dt><dd>the area graded in 1937.</dd></div>
+        </dl>
       </div>
     </div>
     <div class="ex__card" id="exCard" role="dialog" aria-live="polite">

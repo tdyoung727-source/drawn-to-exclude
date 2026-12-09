@@ -268,7 +268,7 @@ function buildExplorer(gj) {
   document.getElementById('viewHolc').onclick = () =>
     map.fitBounds(HOLC_BOUNDS, { padding: 24, duration: 900 });
   map.addControl(new maplibregl.AttributionControl({ compact: true }));
-  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
   map.on('load', () => {
     map.addSource('holc', { type: 'geojson', data: gj });
@@ -340,7 +340,7 @@ function buildExplorer(gj) {
       ${rows ? `<div class="ex__fields">${rows}</div>` : '<p>No area-description form survives for this polygon.</p>'}
       <div class="cites">
         <a href="https://dsl.richmond.edu/panorama/redlining/map/NY/LowerWestchesterCo/area_descriptions/${encodeURIComponent(p.label)}" target="_blank" rel="noopener">Mapping Inequality</a>
-        <a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">HOLC City Survey Files, NARA</a>
+        <a href="https://catalog.archives.gov/id/720357" target="_blank" rel="noopener">HOLC City Survey Files, National Archives</a>
       </div>`;
     card.classList.add('is-on');
   }
@@ -370,11 +370,11 @@ const esc = v => String(v == null ? '' : v)
 
 /* documented sites — optional layer, loads only if the file exists */
 const SITE_COLOR = {
-  'Slavery': '#C9666B',
-  'Abolition & free community': '#76A865',
-  'Jim Crow North': '#8C7BB0',
-  'Redlining & exclusion': '#E8D400',
-  'Urban renewal': '#DA7101'
+  'Slavery': '#E0218A',
+  'Abolition & free community': '#3D5AFE',
+  'Jim Crow North': '#111111',
+  'Redlining & exclusion': '#FF8C00',
+  'Urban renewal': '#8D5524'
 };
 const ERA_ORDER = Object.keys(SITE_COLOR);
 const siteColor = cat => SITE_COLOR[cat] || '#EFE9DC';
@@ -395,8 +395,8 @@ function loadSites(map, onClick) {
     map.addLayer({
       id: 'sites', type: 'circle', source: 'sites',
       paint: {
-        'circle-radius': 6, 'circle-color': ['get', '_c'],
-        'circle-stroke-width': 1.5, 'circle-stroke-color': '#14120F'
+        'circle-radius': 7, 'circle-color': ['get', '_c'],
+        'circle-stroke-width': 2, 'circle-stroke-color': '#FFFFFF'
       }
     });
     map.on('click', 'sites', e => onClick(e.features[0].properties));
@@ -406,7 +406,7 @@ function loadSites(map, onClick) {
     const cats = ERA_ORDER.filter(e => rows.some(s => s.category === e));
     const box = document.getElementById('siteFilters');
     box.innerHTML = cats.map(c =>
-      `<label class="chk"><input type="checkbox" class="fCat" value="${esc(c)}" checked><i style="background:${siteColor(c)}"></i><span>${esc(c)}</span></label>`
+      `<label class="chk"><input type="checkbox" class="fCat" value="${esc(c)}" checked><i class="dot" style="background:${siteColor(c)}"></i><span>${esc(c)}</span></label>`
     ).join('');
     document.getElementById('siteGroup').hidden = false;
     const boxes = [...box.querySelectorAll('.fCat')];
