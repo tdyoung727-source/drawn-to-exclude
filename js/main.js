@@ -339,7 +339,7 @@ function buildExplorer(gj) {
       ${terrain}
       ${rows ? `<div class="ex__fields">${rows}</div>` : '<p>No area-description form survives for this polygon.</p>'}
       <div class="cites">
-        <a href="https://dsl.richmond.edu/panorama/redlining/map/NY/LowerWestchesterCo/1940/area_descriptions/${encodeURIComponent(p.label)}" target="_blank" rel="noopener">Mapping Inequality</a>
+        <a href="https://dsl.richmond.edu/panorama/redlining/map/NY/LowerWestchesterCo/area_descriptions/${encodeURIComponent(p.label)}" target="_blank" rel="noopener">Mapping Inequality</a>
         <a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener">HOLC City Survey Files, NARA</a>
       </div>`;
     card.classList.add('is-on');
